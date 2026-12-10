@@ -1,6 +1,6 @@
 # MTBE blending windows for an Iraqi catalytic reformate (version 2.1)
 
-[![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24447230-blue)](https://doi.org/10.5281/zenodo.24447230) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24447230-blue)](https://doi.org/10.5281/zenodo.24447230) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-green)](LICENSE)
 
 Data, open-source Python models and Aspen HYSYS cases for:
 
@@ -76,5 +76,4 @@ Abdulkhader, S. I., & Hassen, S. I. (2026). MTBE blending windows for an Iraqi c
 
 ## License
 
-- Code: MIT (`LICENSE`).
-- Data and results: CC BY 4.0 (`LICENSE-DATA`).
+CC BY 4.0
