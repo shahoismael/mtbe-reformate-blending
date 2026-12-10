@@ -38,7 +38,7 @@ BASE2 = {"D86_F": [93, 115, 125, 135, 147, 165, 189, 216, 238, 253, 270], "RVP_p
 FUEL5B = {"D86_F": [93, 116, 124, 134, 144, 157, 176, 203, 231, 251, 267], "RVP_psi": 8.6}
 MTBE_RECIPE, MTBE_ANALYSED = 11.0, 10.3
 
-# reformate calibration targets without Kopp: Hamid and Ali [8], Mustafa [23]
+# reformate calibration targets without Kopp: Hamid and Ali (1995), Mustafa (1989)
 TARGET = {"dT50": float(np.mean([-12.0, -4.5])), "dE70": float(np.mean([0.33, 0.55, 0.56]))}
 SPREAD = {"dT50": float(np.std([-12.0, -4.5])), "dE70": float(np.std([0.33, 0.55, 0.56]))}
 
