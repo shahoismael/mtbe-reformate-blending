@@ -1,4 +1,4 @@
-# MTBE blending windows for an Iraqi catalytic reformate (version 2.2)
+# MTBE blending windows for an Iraqi catalytic reformate (version 2.3)
 
 [![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.25090821-blue)](https://doi.org/10.5281/zenodo.25090821) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-green)](LICENSE)
 
@@ -12,6 +12,10 @@ serwan.abdulkhader@su.edu.krd, shaho.hassen@su.edu.krd
 
 Zenodo (all versions): https://doi.org/10.5281/zenodo.24427383
 Version 2.2: https://doi.org/10.5281/zenodo.25090821 · Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi.org/10.5281/zenodo.24444962 · Version 1.0 (HYSYS workflow): https://doi.org/10.5281/zenodo.24427384
+
+## What is new in version 2.3
+
+- Aspen HYSYS isopentane screening files added in `data/raw/hysys_isopentane` (about 1.1 vol% E70 and 1.0 kPa RVP per vol% isopentane at 20 vol% MTBE).
 
 ## What is new in version 2.2
 
@@ -79,7 +83,7 @@ Run all commands from the repository root.
 
 ## Citation
 
-Abdulkhader, S. I., & Hassen, S. I. (2026). MTBE blending windows for an Iraqi catalytic reformate as summer gasoline: data, open-source models and Aspen HYSYS cases (Version 2.2) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24427383
+Abdulkhader, S. I., & Hassen, S. I. (2026). MTBE blending windows for an Iraqi catalytic reformate as summer gasoline: data, open-source models and Aspen HYSYS cases (Version 2.3) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24427383
 
 ## License
 
