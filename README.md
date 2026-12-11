@@ -1,6 +1,6 @@
 # MTBE blending windows for an Iraqi catalytic reformate (version 2.2)
 
-[![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24447230-blue)](https://doi.org/10.5281/zenodo.24447230) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-green)](LICENSE)
+[![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.25090821-blue)](https://doi.org/10.5281/zenodo.25090821) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-green)](LICENSE)
 
 Data, open-source Python models and Aspen HYSYS cases for:
 
@@ -11,7 +11,7 @@ Chemical and Petrochemical Engineering Department, College of Engineering, Salah
 serwan.abdulkhader@su.edu.krd, shaho.hassen@su.edu.krd
 
 Zenodo (all versions): https://doi.org/10.5281/zenodo.24427383
-Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi.org/10.5281/zenodo.24444962 · Version 1.0 (HYSYS workflow): https://doi.org/10.5281/zenodo.24427384
+Version 2.2: https://doi.org/10.5281/zenodo.25090821 · Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi.org/10.5281/zenodo.24444962 · Version 1.0 (HYSYS workflow): https://doi.org/10.5281/zenodo.24427384
 
 ## What is new in version 2.2
 
