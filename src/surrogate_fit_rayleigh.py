@@ -3,14 +3,17 @@
 Same targets, weights and constraints as surrogate_fit.py, but the D86 curve is computed by
 the batch-distillation model of distillation.py (flask + one equilibrium stage with reflux
 ratio R) instead of the API TBP->D86 conversion, and is matched at T10, T20, ..., T90.
-The composition and R are fitted together (R between 0 and 100). The fitted R is the D86
-apparatus calibration and is used unchanged for all MTBE blends (blend_distillation.py),
-so the base fuel and the blends are computed with one consistent model.
+Two modes:
+  fixed (main case): R is fixed at the blend reflux ratio R_blend of calibrate_reflux.py, so the
+      base fuel and the MTBE blends are computed with the same R. Fit and calibration depend on
+      each other and are iterated by fit_calibrate_loop.py. Outputs: *_rayleigh_*.
+  free (sensitivity): R is fitted together with the composition (0 <= R <= 100), as in the
+      previous version. Outputs: *_rayleigh_freeR_*.
 
-Run from the project folder (about 1 min each):
-    python src/surrogate_fit_rayleigh.py A
-    python src/surrogate_fit_rayleigh.py B
-Outputs in results/surrogate_fit/ (files *_rayleigh_*).
+Run from the project folder (a few seconds to 1 min each):
+    python src/fit_calibrate_loop.py A          (main case, fixed R, iterated with calibration)
+    python src/surrogate_fit_rayleigh.py A free (sensitivity case)
+Outputs in results/surrogate_fit/.
 """
 import csv, json, os, sys
 import numpy as np
@@ -63,16 +66,25 @@ R_BOUNDS = (0.0, 100.0)   # widened from 20: surrogate A reached the old bound
 R_START = 1.0
 
 
-def main(which):
+def blend_R(which):
+    cal = os.path.join(sf.ROOT, "results", "distillation", f"reflux_calibration_{which}.json")
+    return float(json.load(open(cal))["R_blend"])
+
+
+def main(which, mode="fixed"):
     base, c = sf.load(which); t = targets(base); m = make_model(c)
+    if mode == "fixed":
+        R_fix = blend_R(which); r_bounds, r_start, tag = (R_fix, R_fix), R_fix, ""
+    else:
+        r_bounds, r_start, tag = R_BOUNDS, R_START, "_freeR"
     rho_offset = sf.HYSYS_ORIGINAL[which]["density"] - density_15C(c["v0"], c["rho"])
 
     def obj(z):
         m.R = z[-1]
         return float(np.sum(residuals(z[:-1], c, t, rho_offset, m) ** 2))
 
-    bounds = [(x, x) if n.lower() in sf.FIXED else (0.0, 25.0) for n, x in zip(c["names"], c["v0"])] + [R_BOUNDS]
-    res = minimize(obj, np.append(c["v0"], R_START), method="SLSQP", bounds=bounds,
+    bounds = [(x, x) if n.lower() in sf.FIXED else (0.0, 25.0) for n, x in zip(c["names"], c["v0"])] + [r_bounds]
+    res = minimize(obj, np.append(c["v0"], r_start), method="SLSQP", bounds=bounds,
                    constraints=[{"type": "eq", "fun": lambda z: np.sum(z[:-1]) - 100.0}],
                    options={"maxiter": 150, "ftol": 1e-8, "eps": 0.01})
     R = float(res.x[-1])
@@ -91,20 +103,21 @@ def main(which):
     for k, tv in t["classes"].items():
         rows.append([f"{k} (vol%)", tv, round(cl0.get(k, 0), 2), round(cl1.get(k, 0), 2), round(cl1.get(k, 0) - tv, 2)])
     os.makedirs(sf.OUT, exist_ok=True)
-    with open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh_fit_residuals.csv"), "w", newline="") as f:
+    with open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh{tag}_fit_residuals.csv"), "w", newline="") as f:
         csv.writer(f).writerows(rows)
-    with open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh_fitted_composition.csv"), "w", newline="") as f:
+    with open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh{tag}_fitted_composition.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["#", "Component", "Class", "NBP (degC)", "Original (vol%)", "Fitted (vol%)", "Change"])
         for i, n in enumerate(c["names"]):
             w.writerow([i + 1, n, c["classes"][i], c["nbp"][i], c["v0"][i], round(v[i], 2), round(v[i] - c["v0"][i], 2)])
-    json.dump({"surrogate": which, "d86_model": "flask + 1 stage, ideal liquid", "reflux_ratio_R": round(R, 4),
-               "R_at_bound": bool(abs(R - R_BOUNDS[1]) < 1e-3), "weights": sf.W,
+    json.dump({"surrogate": which, "mode": mode, "d86_model": "flask + 1 stage, ideal liquid", "reflux_ratio_R": round(R, 4),
+               "R_at_bound": bool(mode == "free" and abs(R - R_BOUNDS[1]) < 1e-3), "weights": sf.W,
                "density_offset_kg_m3": round(rho_offset, 2), "objective": res.fun, "optimizer_message": res.message,
                "fitted_vol_pct": dict(zip(c["names"], [round(x, 3) for x in v]))},
-              open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh_fit.json"), "w"), indent=2)
-    print(f"Surrogate {which} (D86 model): R = {R:.2f}, objective {res.fun:.2f} ({res.message})")
+              open(os.path.join(sf.OUT, f"surrogate_{which}_rayleigh{tag}_fit.json"), "w"), indent=2)
+    print(f"Surrogate {which} ({mode} R): R = {R:.3f}, objective {res.fun:.2f} ({res.message})")
     for r in rows: print("  " + " | ".join(str(x) for x in r))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1].upper() if len(sys.argv) > 1 else "A")
+    main(sys.argv[1].upper() if len(sys.argv) > 1 else "A",
+         sys.argv[2].lower() if len(sys.argv) > 2 else "fixed")

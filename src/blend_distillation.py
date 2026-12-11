@@ -1,8 +1,9 @@
 """Part 3, step 2: D86 distillation of reformate-MTBE blends, 0-20 vol% MTBE.
 
-Uses the surrogate and reflux ratio R fitted by surrogate_fit_rayleigh.py. For each liquid
-model (nrtl = fitted MTBE parameters, ideal) and each reflux setting (R_blend from
-calibrate_reflux.py when available = main case; R fitted on the base curve; R = 0) the D86 curve of every blend is computed and delta-corrected on the
+Uses the surrogate fitted by surrogate_fit_rayleigh.py with R fixed at the calibrated blend
+reflux ratio R_blend (fit_calibrate_loop.py). For each liquid model (nrtl = fitted MTBE
+parameters, ideal) and each case (R_blend = main case; R = 0; R_freefit = the sensitivity
+surrogate fitted with free R, run at its own fitted R) the D86 curve of every blend is computed and delta-corrected on the
 evaporated-volume axis (article Eq. 2):
 
     E_blend(T) = E_base,measured(T) + [E_blend,model(T) - E_base,model(T)]
@@ -79,15 +80,16 @@ def run(which):
     v = np.array([fit["fitted_vol_pct"][n] for n in names])
     P = load_props()
     mix = Mixture(names + ["mtbe"], classes + ["Ether"], P)
-    R_cal = fit["reflux_ratio_R"]
-    settings = [("R_calibrated", R_cal), ("R_0", 0.0)]
-    cal = os.path.join(OUT, f"reflux_calibration_{which}.json")
-    if os.path.exists(cal):                      # Part 4: R fitted to measured MTBE blends
-        settings.insert(0, ("R_blend", json.load(open(cal))["R_blend"]))
+    R_blend = json.load(open(os.path.join(OUT, f"reflux_calibration_{which}.json")))["R_blend"]
+    assert abs(fit["reflux_ratio_R"] - R_blend) < 0.01, "run fit_calibrate_loop.py first"
+    free = json.load(open(os.path.join(ROOT, "results/surrogate_fit", f"surrogate_{which}_rayleigh_freeR_fit.json")))
+    v_free = np.array([free["fitted_vol_pct"][n] for n in names])
+    settings = [("R_blend", R_blend, v), ("R_0", 0.0, v), ("R_freefit", free["reflux_ratio_R"], v_free)]
     os.makedirs(OUT, exist_ok=True)
-    rows, summary = [], {"surrogate": which, "R_settings": dict(settings), "measured_reference": MEASURED, "cases": {}}
+    rows, summary = [], {"surrogate": which, "R_settings": {k: R for k, R, _ in settings},
+                         "measured_reference": MEASURED, "cases": {}}
     for model in ("nrtl", "ideal"):
-        for rname, R in settings:
+        for rname, R, v in settings:
             m = D86Model(mix, P, model=model, R=R)
             Es, Ts = [], []
             for x in MTBE_PCT:

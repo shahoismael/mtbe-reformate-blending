@@ -1,15 +1,15 @@
 {
   "surrogate": "A",
-  "R_blend": 0.691,
+  "R_blend": 0.4357,
   "fitted_responses": [
     "dT50",
     "dE70"
   ],
-  "score": 0.002,
+  "score": 0.027,
   "model_response": {
-    "dT10": -4.607,
-    "dT50": -8.008,
-    "dE70": 0.463
+    "dT10": -4.61,
+    "dT50": -7.452,
+    "dE70": 0.452
   },
   "target": {
     "dT10": -1.0333333333333334,

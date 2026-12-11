@@ -13,6 +13,12 @@ serwan.abdulkhader@su.edu.krd, shaho.hassen@su.edu.krd
 Zenodo (all versions): https://doi.org/10.5281/zenodo.24427383
 Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi.org/10.5281/zenodo.24444962 · Version 1.0 (HYSYS workflow): https://doi.org/10.5281/zenodo.24427384
 
+## Changes after version 2.1
+
+- The surrogates are fitted with the reflux ratio fixed at the blend reflux ratio calibrated on measured MTBE blends, so the base fuel and the blends use the same R; fit and calibration are iterated by `src/fit_calibrate_loop.py` (R = 0.436 for A, 0.227 for B).
+- The fit with free R (R = 37.2 for A, 3.81 for B) is kept as a sensitivity case (`surrogate_<A|B>_rayleigh_freeR_*`).
+- The Base 2 surrogate of the Kopp et al. (1993) test is fitted with R fixed at the reflux ratio calibrated without the Kopp data.
+
 ## What is new in version 2.1
 
 - One fitted surrogate composition (`surrogate_<A|B>_rayleigh_fit.json`) is used for both vapour pressure and distillation.
@@ -27,7 +33,7 @@ Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi
 | 1 Surrogate fit | `src/surrogate_fit.py` | Surrogates A and B fitted to measured D86, RVP, density, PIONA |
 | 2 Vapour pressure | `src/blend_vapor_pressure.py` | RVP and TVP of blends: ideal, UNIFAC, NRTL fitted to binary VLE |
 | 3 D86 model | `src/surrogate_fit_rayleigh.py`, `src/blend_distillation.py` | Batch distillation with one equilibrium stage, delta-corrected |
-| 4 Reflux calibration | `src/calibrate_reflux.py` | Reflux fitted to measured MTBE blends (T50, E70) |
+| 4 Reflux calibration | `src/calibrate_reflux.py`, `src/fit_calibrate_loop.py` | Reflux fitted to measured MTBE blends (T50, E70), iterated with the surrogate fit |
 | 5 Octane uncertainty | `src/octane_uncertainty.py` | Monte Carlo grade bounds |
 | 6 Windows | `src/windows.py` | MTBE blending windows |
 | 7 Figures, tables | `src/figures.py`, `src/tables.py` | `figures/`, `results/tables/` |
@@ -51,16 +57,17 @@ pip install -r requirements.txt
 python src/component_props.py
 python src/surrogate_fit.py A
 python src/surrogate_fit.py B
+python src/surrogate_fit_rayleigh.py A free
+python src/surrogate_fit_rayleigh.py B free
+python src/fit_calibrate_loop.py A
+python src/fit_calibrate_loop.py B
 python src/blend_vapor_pressure.py A_fitted
 python src/blend_vapor_pressure.py B_fitted
 python src/blend_vapor_pressure.py A_original
 python src/blend_vapor_pressure.py B_original
-python src/surrogate_fit_rayleigh.py A
-python src/surrogate_fit_rayleigh.py B
-python src/calibrate_reflux.py A
-python src/calibrate_reflux.py B
 python src/blend_distillation.py A
 python src/blend_distillation.py B
+python src/delta_test_kopp.py
 python src/octane_uncertainty.py
 python src/windows.py
 python src/figures.py

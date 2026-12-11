@@ -64,14 +64,14 @@ def main():
 
     from blend_distillation import MEASURED
     val = [["Quantity", "Measured (range)", "Model, calibrated reflux (A / B)", "Model, no reflux (A / B)",
-            "Model, base-fit reflux (A / B)", "Fitted in calibration"]]
+            "Model, surrogate fitted with free R (A / B)", "Fitted in calibration"]]
     cases = {s: json.load(open(os.path.join(ROOT, f"results/distillation/d86_{s}_summary.json")))["cases"] for s in ("A", "B")}
     for k_model, k_meas, name, fitted in (("dT10_10vol_C", "dT10_10vol_C", "ΔT10 at 10 vol% (°C)", "no"),
                                           ("dT50_10vol_C", "dT50_10vol_C", "ΔT50 at 10 vol% (°C)", "yes"),
                                           ("dE70_per_vol_pct_0to15", "dE70_per_vol_pct", "ΔE70 per vol% MTBE", "yes")):
         m = MEASURED[k_meas]
         f = lambda case: " / ".join(str(cases[s][case][k_model]) for s in ("A", "B"))
-        val.append([name, f"{min(m)} to {max(m)}", f("nrtl_R_blend"), f("nrtl_R_0"), f("nrtl_R_calibrated"), fitted])
+        val.append([name, f"{min(m)} to {max(m)}", f("nrtl_R_blend"), f("nrtl_R_0"), f("nrtl_R_freefit"), fitted])
     for s in ("A", "B"):
         d = json.load(open(os.path.join(ROOT, f"results/vapor_pressure/vp_{s}_fitted_summary.json")))
         val.append([f"Blending RVP of MTBE (kPa), surrogate {s}", "54 to 76 (Ershov, Mustafa, Kopp)",

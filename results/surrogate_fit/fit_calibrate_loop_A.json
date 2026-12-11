@@ -1,0 +1,13 @@
+{
+  "surrogate": "A",
+  "R_history": [
+    0.691,
+    0.5189,
+    0.4719,
+    0.452,
+    0.4402,
+    0.4357
+  ],
+  "converged": true,
+  "tolerance": 0.005
+}

@@ -4,13 +4,14 @@ Kopp et al. (1993), SAE 930143: AQIRP Base 2 (Table 11) and fuel 5B = 89.0 vol% 
 11.0 vol% MTBE (Table 12; analysed 10.3 vol%, Table 13). Values checked against the paper.
 
 Steps
-  1. Fit surrogate A (same components) and its reflux ratio to Base 2: D86 T10-T90, RVP,
-     density and class totals (aromatics, olefins, total saturates; Kopp gives no n/iso split).
-  2. Calibrate the blend reflux ratio on the reformate WITHOUT the Kopp data
+  1. Calibrate the blend reflux ratio on the reformate WITHOUT the Kopp data
      (Hamid and Ali, Mustafa only), so the test does not use its own answer.
+  2. Fit surrogate A (same components) to Base 2 with R fixed at that ratio: D86 T10-T90, RVP,
+     density and class totals (aromatics, olefins, total saturates; Kopp gives no n/iso split).
+     Base 2 and its blend are then computed with the same R, as for the reformate.
   3. Predict 5B with the delta method (Eq. 2 for RVP, Eq. 4 for D86) and compare with Table 13.
 
-Run from the project folder (about 2-3 min):
+Run from the project folder (about 2-3 min), after fit_calibrate_loop.py A:
     python src/delta_test_kopp.py
 Outputs: results/validation/kopp_delta_test.csv and .json
 """
@@ -47,7 +48,7 @@ def density_api(api):
     return 141.5 / (131.5 + api) * 999.016
 
 
-def fit_base2():
+def fit_base2(R_fix):
     _, c = sf.load("A")
     v0 = c["v0"].copy()
     ib = [n.lower() for n in c["names"]].index("benzene")
@@ -62,7 +63,7 @@ def fit_base2():
     sat = ("n-Paraffin", "iso-Paraffin", "Naphthene")
 
     def resid(z):
-        v, m.R = z[:-1], z[-1]
+        v = z[:-1]
         E, T = m.run(np.append(v, 0.0), step=1.0)
         cl = class_totals(v, c["classes"])
         r = [sf.W["D86"] * (np.array([T_at(E, T, p) for p in FIT_PTS]) - tD86),
@@ -74,12 +75,13 @@ def fit_base2():
              sf.W["reg"] * (v - v0)]
         return np.concatenate([np.ravel(x) for x in r])
 
-    bounds = [(x, x) if i == ib else (0.0, 25.0) for i, x in enumerate(v0)] + [(0.0, 100.0)]
-    res = minimize(lambda z: float(np.sum(resid(z) ** 2)), np.append(v0, 1.0), method="SLSQP", bounds=bounds,
+    m.R = R_fix
+    bounds = [(x, x) if i == ib else (0.0, 25.0) for i, x in enumerate(v0)] + [(R_fix, R_fix)]
+    res = minimize(lambda z: float(np.sum(resid(z) ** 2)), np.append(v0, R_fix), method="SLSQP", bounds=bounds,
                    constraints=[{"type": "eq", "fun": lambda z: np.sum(z[:-1]) - 100.0}],
                    options={"maxiter": 150, "ftol": 1e-8, "eps": 0.01})
     v = np.clip(res.x[:-1], 0, None); v = 100 * v / v.sum()
-    m.R = float(res.x[-1]); E, T = m.run(np.append(v, 0.0), step=1.0)
+    E, T = m.run(np.append(v, 0.0), step=1.0)
     fit = {"R": m.R, "D86_resid_C": [round(T_at(E, T, p) - t, 2) for p, t in zip(FIT_PTS, tD86)],
            "RVP_resid_kPa": round(rvp_d323(v, c["rho"], c["MW"], c["psat"]) - tRVP, 2),
            "density_resid": round(density_15C(v, c["rho"]) + off - tRho, 2),
@@ -120,11 +122,11 @@ def props(grid, E):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    c, v, fit = fit_base2()
-    print(f"Base 2 surrogate: R = {fit['R']:.2f}, D86 residuals {fit['D86_resid_C']}, RVP {fit['RVP_resid_kPa']} kPa, "
-          f"density {fit['density_resid']} kg/m3, classes {fit['classes']}")
     R_blend = calibrate_without_kopp()
     print(f"Reflux calibrated on reformate without Kopp data: R = {R_blend:.3f}")
+    c, v, fit = fit_base2(R_blend)
+    print(f"Base 2 surrogate (R fixed): R = {fit['R']:.3f}, D86 residuals {fit['D86_resid_C']}, RVP {fit['RVP_resid_kPa']} kPa, "
+          f"density {fit['density_resid']} kg/m3, classes {fit['classes']}")
 
     P = load_props(); mix = Mixture(c["names"] + ["mtbe"], c["classes"] + ["Ether"], P)
     m = D86Model(mix, P, model="nrtl", R=R_blend)

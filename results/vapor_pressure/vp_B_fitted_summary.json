@@ -1,23 +1,23 @@
 {
   "ideal": {
-    "RVP_base_model_kPa": 48.94,
+    "RVP_base_model_kPa": 48.83,
     "dRVP_20vol_kPa": 1.4,
     "RVP_20vol_corrected_kPa": 50.4,
     "blending_RVP_MTBE_20vol_kPa": 56.0,
-    "dTVP45_20vol_kPa": 1.69
+    "dTVP45_20vol_kPa": 1.66
   },
   "unifac": {
-    "RVP_base_model_kPa": 49.67,
-    "dRVP_20vol_kPa": 4.33,
-    "RVP_20vol_corrected_kPa": 53.33,
-    "blending_RVP_MTBE_20vol_kPa": 70.7,
-    "dTVP45_20vol_kPa": 5.49
+    "RVP_base_model_kPa": 50.02,
+    "dRVP_20vol_kPa": 4.17,
+    "RVP_20vol_corrected_kPa": 53.17,
+    "blending_RVP_MTBE_20vol_kPa": 69.8,
+    "dTVP45_20vol_kPa": 5.24
   },
   "nrtl": {
-    "RVP_base_model_kPa": 48.94,
-    "dRVP_20vol_kPa": 2.81,
-    "RVP_20vol_corrected_kPa": 51.81,
-    "blending_RVP_MTBE_20vol_kPa": 63.1,
-    "dTVP45_20vol_kPa": 3.56
+    "RVP_base_model_kPa": 48.83,
+    "dRVP_20vol_kPa": 2.74,
+    "RVP_20vol_corrected_kPa": 51.74,
+    "blending_RVP_MTBE_20vol_kPa": 62.7,
+    "dTVP45_20vol_kPa": 3.44
   }
 }

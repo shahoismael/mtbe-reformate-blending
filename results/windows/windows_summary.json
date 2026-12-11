@@ -34,7 +34,7 @@
     ],
     [
       "Performance (E100, DI)",
-      11.0,
+      12.0,
       "E100 >= 46 vol% / DI <= 1250 F (main case)",
       "all cases: E100 9-14, DI 6-9",
       20.8,
@@ -44,16 +44,16 @@
   "checks": {
     "oxygen_limit_vol_pct": 20.77,
     "RVP_at_20vol_kPa": {
-      "A_ideal": 50.44,
-      "A_unifac": 53.19,
-      "A_nrtl": 51.89,
+      "A_ideal": 50.53,
+      "A_unifac": 53.18,
+      "A_nrtl": 51.96,
       "B_ideal": 50.4,
-      "B_unifac": 53.33,
-      "B_nrtl": 51.81
+      "B_unifac": 53.17,
+      "B_nrtl": 51.74
     },
-    "RVP_max_kPa": 53.33,
+    "RVP_max_kPa": 53.18,
     "RVP_summer_max_kPa": 60,
-    "RVP_margin_kPa": 6.67,
+    "RVP_margin_kPa": 6.82,
     "density_at_O2_limit_kg_m3_ideal_mixing": 759.1,
     "aromatics_base_known_unknown": [
       34.65,
@@ -65,8 +65,8 @@
     "olefins_at_0vol": 8.46,
     "olefins_limit": 18,
     "E70_main_case_at_20vol": {
-      "A": 19.11,
-      "B": 19.15
+      "A": 18.68,
+      "B": 18.97
     },
     "E70_first_vol_ge_20_all_cases": [
       "13.0",

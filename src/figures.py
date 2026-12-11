@@ -162,7 +162,7 @@ def fig4():
     keys = (("dT10_10vol_C", "dT10_10vol_C", "ΔT10 at 10 vol% (°C)"),
             ("dT50_10vol_C", "dT50_10vol_C", "ΔT50 at 10 vol% (°C)"),
             ("dE70_per_vol_pct_0to15", "dE70_per_vol_pct", "ΔE70 per vol% MTBE"))
-    show = (("nrtl_R_blend", "Calibrated reflux", OI["verm"], "o"), ("nrtl_R_calibrated", "Base-fit reflux", OI["blue"], "s"),
+    show = (("nrtl_R_blend", "Calibrated reflux", OI["verm"], "o"), ("nrtl_R_freefit", "Free-R surrogate", OI["blue"], "s"),
             ("nrtl_R_0", "No reflux", OI["green"], "^"))
     fig, axs = plt.subplots(1, 3, figsize=(COL2 * MM, 55 * MM))
     for ax, (mk_key, ms_key, lab), pl in zip(axs, keys, "abc"):
@@ -171,7 +171,7 @@ def fig4():
         for j, (case, name, c, mk) in enumerate(show, 1):
             vals = [cases[s][case][mk_key] for s in ("A", "B")]
             ax.scatter([j] * 2, vals, color=c, marker=mk, s=14, label=name)
-        ax.set_xticks(range(4)); ax.set_xticklabels(["Measured", "Cal.", "Base", "R=0"])
+        ax.set_xticks(range(4)); ax.set_xticklabels(["Measured", "Cal.", "Free R", "R=0"])
         ax.set_ylabel(lab); ax.set_xlim(-0.5, 3.5); label(ax, f"({pl})")
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.06))
