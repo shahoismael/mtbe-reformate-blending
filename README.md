@@ -1,4 +1,4 @@
-# MTBE blending windows for an Iraqi catalytic reformate (version 2.1)
+# MTBE blending windows for an Iraqi catalytic reformate (version 2.2)
 
 [![Code DOI](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24447230-blue)](https://doi.org/10.5281/zenodo.24447230) [![Data DOI](https://img.shields.io/badge/Data_DOI-10.5281%2Fzenodo.24427383-blue)](https://doi.org/10.5281/zenodo.24427383) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-green)](LICENSE)
 
@@ -13,7 +13,7 @@ serwan.abdulkhader@su.edu.krd, shaho.hassen@su.edu.krd
 Zenodo (all versions): https://doi.org/10.5281/zenodo.24427383
 Version 2.1: https://doi.org/10.5281/zenodo.24447230 · Version 2.0: https://doi.org/10.5281/zenodo.24444962 · Version 1.0 (HYSYS workflow): https://doi.org/10.5281/zenodo.24427384
 
-## Changes after version 2.1
+## What is new in version 2.2
 
 - The surrogates are fitted with the reflux ratio fixed at the blend reflux ratio calibrated on measured MTBE blends, so the base fuel and the blends use the same R; fit and calibration are iterated by `src/fit_calibrate_loop.py` (R = 0.436 for A, 0.227 for B).
 - The fit with free R (R = 37.2 for A, 3.81 for B) is kept as a sensitivity case (`surrogate_<A|B>_rayleigh_freeR_*`).
@@ -79,7 +79,7 @@ Run all commands from the repository root.
 
 ## Citation
 
-Abdulkhader, S. I., & Hassen, S. I. (2026). MTBE blending windows for an Iraqi catalytic reformate as summer gasoline: data, open-source models and Aspen HYSYS cases (Version 2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24427383
+Abdulkhader, S. I., & Hassen, S. I. (2026). MTBE blending windows for an Iraqi catalytic reformate as summer gasoline: data, open-source models and Aspen HYSYS cases (Version 2.2) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24427383
 
 ## License
 
